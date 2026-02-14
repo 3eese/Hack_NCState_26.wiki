@@ -8,7 +8,7 @@
 
 ---
 
-## **The Problem**
+## **The Problem Statement**
 
 Currently, we are facing a dual crisis of **Synthetic Reality** and **Invisible Surveillance**. Users are caught between two fires:
 
