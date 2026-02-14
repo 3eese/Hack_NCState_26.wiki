@@ -4,7 +4,7 @@
 
 *An AI-driven cognitive firewall mitigating the risks of synthetic media, phishing, and identity compromise.*
 
-> **Disclaimer:** Zeda provides probabilistic risk signals based on publicly available intelligence and heuristics. It is designed as an analytical aid and does not guarantee absolute authenticity or total fraud prevention.
+> ⚠️ **Disclaimer:** Zeda provides probabilistic risk signals based on publicly available intelligence and heuristics. It is designed as an analytical aid and does not guarantee absolute authenticity or total fraud prevention.
 
 ---
 
