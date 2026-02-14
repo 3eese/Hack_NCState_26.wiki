@@ -1,4 +1,4 @@
-# Is This Real? (Faker) — AI Screenshot Verifier
+# Zeda — AI Screenshot Verifier
 
 **Is This Real?** is a hackathon MVP that helps people verify screenshots of announcements (emails, social posts, Discord messages, texts).  
 Users upload a screenshot and get a **verdict**, **confidence score**, and **evidence links** based on official/trusted sources and fact-check databases.
