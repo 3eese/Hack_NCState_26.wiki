@@ -10,7 +10,7 @@
 
 ## **The Problem**
 
-In 2026, we are facing a dual crisis of **Synthetic Reality** and **Invisible Surveillance**. Users are caught between two fires:
+Currently, we are facing a dual crisis of **Synthetic Reality** and **Invisible Surveillance**. Users are caught between two fires:
 
 1. **Inbound Misinformation:** Sophisticated "campus alerts," fake news screenshots, and AI-generated social posts spread panic and manipulate public opinion before they can be verified.
 2. **Outbound Data Leaks:** Personal identities are being harvested by aggressive trackers and "shadow cookies" without consent, making individuals vulnerable to identity theft, targeted scams, and data misuse.
