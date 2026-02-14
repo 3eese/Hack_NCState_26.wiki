@@ -8,18 +8,31 @@
 
 ---
 
-## Problem Statement
+## **The Problem**
 
-The rapid proliferation of misinformation and sophisticated social engineering campaigns presents a critical security vulnerability. Malicious actors frequently utilize screenshots and forwarded messages, which strip away verifiable metadata (source URLs, timestamps, account verification), making fabrication trivial and detection difficult. Concurrently, the mass exposure of Personally Identifiable Information (PII) exacerbates the risk of targeted phishing, data misuse, and identity theft. Current consumer solutions lack a unified approach to verifying both the integrity of the information and the safety of the user.
+In 2026, we are facing a dual crisis of **Synthetic Reality** and **Invisible Surveillance**. Users are caught between two fires:
+
+1. **Inbound Misinformation:** Sophisticated "campus alerts," fake news screenshots, and AI-generated social posts spread panic and manipulate public opinion before they can be verified.
+2. **Outbound Data Leaks:** Personal identities are being harvested by aggressive trackers and "shadow cookies" without consent, making individuals vulnerable to identity theft, targeted scams, and data misuse.
+
+Current tools are fragmented—you either have a privacy blocker or a fact-checker, but never a unified defense for the **modern digital citizen.**
 
 ---
 
-## Solution Overview
+## **The Solution: A Dual-Engine Defense Platform**
 
-Zeda provides a dual-layered security architecture. Users submit suspicious digital content—via image uploads, URLs, or raw text snippets—and the system evaluates the input through two specialized engines:
+Our platform serves as a "Security Command Center" that protects both what you **see** and what you **share**.
 
-* **Verify Mode (Information Integrity):** Evaluates claims for authenticity. The system cross-references the extracted claim against authoritative public sources and fact-checking databases. It returns a definitive Verdict (Likely Real / Unverified / Likely Fake), a Confidence Score (0–100), and direct links to public evidence.
-* **Protect Mode (Threat & Identity Intelligence):** Scans inputs for exposed Personally Identifiable Information (PII) to prevent inadvertent data sharing. It actively flags phishing vectors, lookalike domains, urgency-based social engineering tactics, and high-risk requests for financial or credential transfers.
+#### **1. The Veracity Engine (Inbound Protection)**
+
+* **Snapshot Verification:** Users upload screenshots of suspicious emails, texts, or posts.
+* **AI Fact-Checking:** The system uses OCR to extract claims and cross-references them against verified official sources and real-time news APIs.
+* **Trust Score:** It assigns a "Veracity Index" (0–100%) and highlights logical fallacies or AI-generated markers in the content.
+
+#### **2. The Identity Guard (Outbound Protection)**
+
+* **Privacy Auditor:** A real-time scan of how platforms handle your data, identifying hidden trackers and the long-term "identity footprint" created by your browser cookies.
+* **Risk Mitigation:** It alerts users to "High-Risk" apps and sites that are aggressively profiling them, preventing identity theft before it starts.
 
 ---
 
