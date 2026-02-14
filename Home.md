@@ -1,86 +1,153 @@
-# Zeda — AI Screenshot Verifier
+# Zeda — Verify Misinformation + Protect Your Identity
 
-**Is This Real?** is a hackathon MVP that helps people verify screenshots of announcements (emails, social posts, Discord messages, texts).  
-Users upload a screenshot and get a **verdict**, **confidence score**, and **evidence links** based on official/trusted sources and fact-check databases.
+**Is This Real?** is a hackathon MVP that helps users verify suspicious content and reduce risk from scams and identity theft.
 
-> ⚠️ Disclaimer: This tool provides probabilistic verification based on publicly available evidence. It cannot prove authenticity of a screenshot.
+It supports **3 inputs**:
+- **Image** (screenshot of email/post/text)
+- **URL** (link to a post/article/page)
+- **Text** (copy-pasted message or claim)
+
+It provides **2 modes**:
+1) **Verify Mode (Misinformation / Fake Announcements)**  
+2) **Protect Mode (Personal Info Tracking + Scam / Identity Theft Prevention)**
+
+> ⚠️ Disclaimer: This tool provides probabilistic signals based on publicly available evidence and heuristics. It cannot guarantee authenticity or prevent all fraud.
 
 ---
 
 ## Table of Contents
 - [Problem](#problem)
 - [Solution](#solution)
-- [MVP Scope](#mvp-scope)
+- [Inputs](#inputs)
+- [Modes](#modes)
+  - [Verify Mode](#verify-mode-misinformation--fake-announcements)
+  - [Protect Mode](#protect-mode-personal-info--identity-protection)
 - [How It Works](#how-it-works)
 - [Tech Stack](#tech-stack)
 - [Quick Start](#quick-start)
 - [API Keys](#api-keys)
 - [Project Structure](#project-structure)
-- [Verification Logic](#verification-logic)
+- [Scoring](#scoring)
+- [Privacy & Data Handling](#privacy--data-handling)
 - [Demo Script](#demo-script)
 - [Roadmap](#roadmap)
-- [Team](#team)
 
 ---
 
 ## Problem
-Fake announcements spread fast—especially via screenshots. Screenshots remove context (source URL, timestamp, account verification, thread history) and are easy to fabricate or misattribute.
+Misinformation and scams spread fast—especially through screenshots and forwarded messages.
+Screenshots remove context (source URL, timestamps, account verification, thread history) and are easy to fabricate.
 
-Common examples:
-- “Official” emails requesting urgent payment/password reset
-- Fake campus/company announcements
-- Edited IG/Discord posts claiming policy changes
-- “Breaking news” screenshots without a reputable source
+Separately, people are increasingly at risk of **identity theft**, **phishing**, and **data misuse** as personal info is exposed across sites, leaks, and social engineering attempts.
 
 ---
 
 ## Solution
-Upload a screenshot → get:
-- **Verdict:** Likely Real / Unverified / Likely Fake
+Users submit a **screenshot / URL / text** and receive:
+- **Verdict:** Likely Real / Unverified / Likely Fake (or High/Medium/Low Risk)
 - **Confidence Score:** 0–100
-- **Reasoning:** short bullet explanations (what matched, what didn’t)
-- **Evidence Links:** official sources, reputable coverage, and fact-check results (when available)
+- **Why:** short bullet explanations (what matched, what didn’t)
+- **Evidence Links:** official sources, reputable coverage, fact-check results (optional)
+- **Safety Flags:** phishing cues, suspicious domains, requests for payment/credentials, etc.
 
 ---
 
-## MVP Scope
-✅ Included (MVP)
-- Screenshot upload
-- Text extraction (OCR / vision)
-- Claim + entity detection (who/what/when, URLs, call-to-action)
-- Web evidence search (official domains + reputable sources)
-- Fact-check lookup (optional)
-- Scoring + explanation
+## Inputs
 
-🚫 Not Included in our plan yet (We can add later)
-- Robust image forensics (detecting AI/photoshop with high reliability)
+### 1) Image
+Upload screenshots of:
+- Emails, DMs, Discord messages
+- Instagram/Twitter posts
+- Text messages
+- “Official-looking” announcements
+
+### 2) URL
+Paste a link to:
+- A news article / blog post
+- A social post (public)
+- A landing page that looks like an official login/payment page
+
+### 3) Text
+Paste:
+- The message contents
+- The “claim” or announcement
+- A suspicious email body
+
+---
+
+## Modes
+
+## Verify Mode (Misinformation / Fake Announcements)
+Goal: determine whether a claim is backed by public evidence.
+
+**Signals**
+- Official-source match (official domain/newsroom or known official handle)
+- Cross-source consistency (2+ reputable sources)
+- Fact-check database hits (optional)
+- Red flags (urgent money request, credential reset, sketchy links)
+
+**Output**
+- Verdict + confidence
+- Evidence links
+- “What to check next” guidance (e.g., “go to official website directly, don’t click links”)
+
+---
+
+## Protect Mode (Personal Info + Identity Protection)
+Goal: help users understand where their personal info might be exposed and reduce risk of scams, identity theft, and misuse of data.
+
+### What Protect Mode does
+1) **PII Detection (local or server-side)**
+   - Detects and highlights personal information found in submitted text/images/URLs, such as:
+     - Emails, phone numbers, addresses
+     - Names, usernames
+     - Payment-related terms (NOT full card scanning in MVP)
+   - Warns users before they share or repost content containing sensitive info.
+
+2) **Phishing & Scam Risk Checks**
+   - Flags lookalike domains and suspicious URLs
+   - Detects common scam patterns:
+     - Urgency (“act now”, “final notice”)
+     - Credential reset prompts
+     - Payment/crypto/wire transfer instructions
+     - Shortened links and unusual domains
+
+3) **Exposure Monitoring (Optional / Stretch)**
+   - User can add **their own** identifiers to monitor:
+     - email
+     - phone
+     - username/handle
+   - The system runs periodic checks (using search APIs / breach APIs, if integrated) and reports:
+     - “Found your email/username on these public pages”
+     - “Found potential leak mentions” (with links)
+
+> ⚠️ Responsible Use: Protect Mode is designed for users to monitor **their own** information. Do not use it to search for or track other people.
 
 ---
 
 ## How It Works
-1. **Extract text** from screenshot (OCR/vision)
-2. **Parse the claim** into structured fields:
-   - Organization/person
-   - Main claim summary
-   - Date/time references
+
+### Shared Pipeline (Image/URL/Text → Structured Claim)
+1. **Normalize input**
+   - Image → OCR/vision text extraction
+   - URL → fetch page title/snippet + extract key text (where allowed)
+   - Text → direct ingestion
+2. **Extract**
+   - Claim summary (1–2 sentences)
+   - Entities (org/person), dates, locations
    - URLs, emails, phone numbers
-   - Urgency / payment / credential cues
-3. **Search for evidence**
-   - Official domains/newsrooms (when known)
-   - Reputable sources (multiple independent matches)
-   - Fact-check databases (if enabled)
-4. **Score + Explain**
-   - Higher score = higher risk of being fake
-   - Output reasons + evidence links used
+3. **Route to mode**
+   - Verify Mode → evidence search + consistency checks
+   - Protect Mode → PII detection + phishing/scam checks + optional monitoring
 
 ---
 
-## Tech Stack
-- **Frontend:** Next.js (upload UI + results page)
+## Tech Stack (fastest MVP)
+- **Frontend:** Next.js (upload + paste URL + paste text)
 - **Backend:** Next.js API routes (or FastAPI)
-- **OCR/Vision:** OpenAI vision OR Tesseract fallback
-- **Search API:** Google Custom Search
+- **OCR/Vision:** OpenAI Vision OR Tesseract fallback
+- **Search API:** Google Custom Search OR Brave Search (choose one)
 - **Fact-check:** Google Fact Check Tools API (optional)
+- **Storage (optional):** SQLite/Postgres (only if you implement monitoring/accounts)
 
 ---
-
