@@ -56,3 +56,9 @@ Zeda utilizes a streamlined, three-phase processing pipeline to deliver near rea
 | **Search & Validation** | Google Custom Search API | Cross-referencing claims against indexed, authoritative domains. |
 | **Fact-Checking (Bonus)** | Google Fact Check Tools API | Querying established fact-checking databases. |
 | **Data Persistence** | PostgreSQL / SQLite | Storage layer for user session monitoring and historic query logs (Optional). |
+
+---
+
+## Proposed Next Feature
+
+- [Manifest V3 Extension: Sliding Sidebar Design & Implementation](MV3-Extension-Sliding-Sidebar)
